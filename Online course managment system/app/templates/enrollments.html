@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Enrollments</h4>
+    <a href="{{ url_for('add_enrollment') }}" class="btn btn-warning text-dark">
+        <i class="bi bi-journal-plus me-1"></i>New Enrollment
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th><th>Student</th><th>Course</th>
+                    <th>Date</th><th>Grade</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for e in enrollments %}
+            <tr>
+                <td>{{ e[0] }}</td>
+                <td>{{ e[1] }}</td>
+                <td>{{ e[2] }}</td>
+                <td>{{ e[3] }}</td>
+                <td>{{ e[4] or '—' }}</td>
+                <td>
+                    {% set badge = {'Active':'primary','Completed':'success','Dropped':'secondary'} %}
+                    <span class="badge bg-{{ badge.get(e[5],'secondary') }}">{{ e[5] }}</span>
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_enrollment', eid=e[0]) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('Delete this enrollment?')">
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+    <a href="{{ url_for('students') }}" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="fw-bold mb-0">{{ action }} Student</h4>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:560px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" required
+                       value="{{ student[1] if student else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required
+                       value="{{ student[2] if student else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" required
+                       value="{{ student[3] if student else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" name="dob" class="form-control" required
+                       value="{{ student[4] if student else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-select" required>
+                    <option value="M" {{ 'selected' if student and student[5]=='M' }}>Male</option>
+                    <option value="F" {{ 'selected' if student and student[5]=='F' }}>Female</option>
+                    <option value="O" {{ 'selected' if student and student[5]=='O' }}>Other</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="col mb-3">
+                    <label class="form-label">Enrollment Year</label>
+                    <input type="number" name="enrollment_year" class="form-control"
+                           min="2000" max="2099" required
+                           value="{{ student[6] if student else '2024' }}">
+                </div>
+                <div class="col mb-3">
+                    <label class="form-label">GPA</label>
+                    <input type="number" name="gpa" class="form-control"
+                           step="0.01" min="0" max="4" required
+                           value="{{ student[7] if student else '0.00' }}">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-check-circle me-1"></i>{{ action }} Student
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

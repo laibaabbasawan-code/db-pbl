@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Courses</h4>
+    <a href="{{ url_for('add_course') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle me-1"></i>Add Course
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th><th>Course Name</th><th>Category</th>
+                    <th>Instructor</th><th>Credits</th><th>Price (PKR)</th>
+                    <th>Level</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in courses %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>{{ c[3] or '—' }}</td>
+                <td>{{ c[4] }}</td>
+                <td>{{ "{:,.0f}".format(c[5]) }}</td>
+                <td>
+                    {% set badge = {'Beginner':'success','Intermediate':'warning','Advanced':'danger'} %}
+                    <span class="badge bg-{{ badge.get(c[6],'secondary') }}">{{ c[6] }}</span>
+                </td>
+                <td>{{ c[7] }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_course', cid=c[0]) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('Delete this course?')">
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

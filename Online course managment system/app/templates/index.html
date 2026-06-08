@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4 class="mb-4 fw-bold">Dashboard</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-primary p-3">
+            <div class="fs-2 fw-bold">{{ students }}</div>
+            <div><i class="bi bi-people me-1"></i>Total Students</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-success p-3">
+            <div class="fs-2 fw-bold">{{ courses }}</div>
+            <div><i class="bi bi-book me-1"></i>Total Courses</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-warning p-3">
+            <div class="fs-2 fw-bold">{{ enrollments }}</div>
+            <div><i class="bi bi-journal-check me-1"></i>Enrollments</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white bg-danger p-3">
+            <div class="fs-2 fw-bold">PKR {{ "{:,.0f}".format(revenue) }}</div>
+            <div><i class="bi bi-cash-stack me-1"></i>Total Revenue</div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Quick Actions</h6>
+        <a href="{{ url_for('add_student') }}"    class="btn btn-outline-primary me-2">
+            <i class="bi bi-person-plus me-1"></i>Add Student</a>
+        <a href="{{ url_for('add_course') }}"     class="btn btn-outline-success me-2">
+            <i class="bi bi-plus-circle me-1"></i>Add Course</a>
+        <a href="{{ url_for('add_enrollment') }}" class="btn btn-outline-warning me-2">
+            <i class="bi bi-journal-plus me-1"></i>New Enrollment</a>
+        <a href="{{ url_for('reports') }}"        class="btn btn-outline-danger">
+            <i class="bi bi-bar-chart me-1"></i>View Reports</a>
+    </div>
+</div>
+{% endblock %}

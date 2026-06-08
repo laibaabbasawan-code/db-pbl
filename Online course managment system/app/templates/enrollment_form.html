@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+    <a href="{{ url_for('enrollments') }}" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="fw-bold mb-0">New Enrollment</h4>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:480px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Student</label>
+                <select name="person_id" class="form-select" required>
+                    {% for s in students %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Course</label>
+                <select name="course_id" class="form-select" required>
+                    {% for c in courses %}
+                    <option value="{{ c[0] }}">{{ c[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Enrollment Date</label>
+                <input type="date" name="enroll_date" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Grade (optional)</label>
+                <select name="grade" class="form-select">
+                    <option value="">— Not graded yet —</option>
+                    {% for g in ['A+','A','B+','B','C+','C','D','F'] %}
+                    <option value="{{ g }}">{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Dropped">Dropped</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-warning text-dark w-100">
+                <i class="bi bi-check-circle me-1"></i>Enroll Student
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
